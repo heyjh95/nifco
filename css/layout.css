@@ -1,236 +1,75 @@
-body {
-  font-family: "Pretendard", sans-serif;
-}
+/* 1. 공통 레이아웃 */
+:root { --side: 8vw; --accent: #ff8126; --head: 84px; }
+html { scroll-snap-type: y proximity; }
+body { background: #101114; color: white; font-family: Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+section { position: relative; scroll-snap-align: start; min-height: 100vh; min-height: 100svh; padding: 120px var(--side); }
+.header, nav, .controls, footer { display: flex; align-items: center; }
+.header { position: fixed; inset: 0 0 auto; z-index: 5; height: var(--head); padding: 0 5vw; justify-content: space-between; border-bottom: 1px solid #ffffff38; background: linear-gradient(#0006, transparent); }
+.header.solid, .header.open { background: #101114; }
+.header img { width: 112px; }
+nav { gap: 3.2vw; }
+nav a { font-weight: 600; padding: 12px 0; }
+nav a:hover, nav a[aria-current], h2 span, .category, summary:hover { color: var(--accent); }
+.btn-all { display: none; }
+button { width: 44px; height: 44px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-.header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 10;
-  color: #fff;
-  transition: background-color 0.3s, color 0.3s;
-}
-.header .logo {
-  position: absolute;
-  left: 50px;
-}
-.header .logo a img {
-  height: 60px;
-}
-.header .logo a .logo-black {
-  display: none;
-}
-.header .gnb {
-  display: flex;
-  justify-content: center;
-}
-.header .gnb .list {
-  display: flex;
-}
-.header .gnb .list .depth01 {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100px;
-  padding: 0 50px;
-  font-size: 20px;
-  font-weight: 700;
-}
-.header .gnb .list .depth02 {
-  height: 0;
-  overflow: hidden;
-}
-.header .gnb .list .depth02 li a {
-  text-align: center;
-  display: block;
-  padding: 10px 0;
-}
-.header.active {
-  background-color: #fff;
-  color: #333;
-}
-.header.active .logo .logo-white {
-  display: none;
-}
-.header.active .logo .logo-black {
-  display: block;
-}
-.header.active .gnb .list .depth02 {
-  height: auto;
-}
-.header.active .btn-all span {
-  background-color: #000;
-}
-.header .btn-all {
-  width: 100px;
-  height: 100px;
-  position: absolute;
-  top: 0;
-  right: 50px;
-}
-.header .btn-all span {
-  position: absolute;
-  display: block;
-  width: 60px;
-  height: 4px;
-  background-color: #fff;
-  left: 10px;
-}
-.header .btn-all span:nth-child(1) {
-  top: 38px;
-}
-.header .btn-all span:nth-child(2) {
-  top: 48px;
-  display: none;
-}
-.header .btn-all span:nth-child(3) {
-  top: 58px;
-}
+/* 2. 영상 위에 문구와 컨트롤을 쌓는다. */
+.main-visual, .company-info { display: flex; align-items: center; isolation: isolate; }
+.swiper, .swiper-wrapper, video, .main-visual::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+.swiper { z-index: -2; }
+video { object-fit: cover; opacity: 0; transition: opacity .75s; }
+video.current { opacity: 1; }
+.main-visual::before { content: ""; z-index: -1; background: linear-gradient(90deg,#0309129c,transparent 90%),linear-gradient(0deg,#030912b0,transparent 45%); }
+h2 { font-weight: 700; letter-spacing: -.06em; line-height: .98; font-size: clamp(40px,6.3vw,110px); }
+.main-copy { font-size: clamp(46px,min(10vw,16vh),170px); }
+h2 + p { margin-top: 28px; font-size: clamp(16px,1.55vw,26px); line-height: 1.65; }
+.controls, .scroll { position: absolute; bottom: 7vh; height: 44px; }
+.controls { gap: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.controls button { font-size: 22px; border: 1px solid #ffffff70; border-radius: 50%; }
+.controls button:hover { background: #ffffff32; }
+#play { font-size: 14px; }
+#prev { margin-left: 16px; }
+.pagination { width: 14vw; height: 3px; background: #ffffff50; }
+.bar { display: block; height: 100%; transform-origin: left; transform: scaleX(0); background: var(--accent); }
+.scroll { right: var(--side); line-height: 44px; }
 
-.main-visual {
-  position: relative;
-}
-.main-visual .swiper {
-  height: 100vh;
-}
-.main-visual video {
-  display: block;
-  width: 100%;
-  height: 100vh;
-  object-fit: cover;
-  object-position: center;
-}
-.main-visual .slogan {
-  position: absolute;
-  color: #fff;
-  right: 100px;
-  bottom: 150px;
-  z-index: 2;
-  text-align: right;
-}
-.main-visual .slogan .main-copy {
-  font-size: clamp(32px, 10vw, 92px);
-  font-weight: 700;
-  line-height: 1.2;
-}
-.main-visual .slogan .sub-copy {
-  font-size: clamp(18px, 5vw, 36px);
-}
+/* 3. 회사 소개와 제품 분야 */
+.company-info { background: #070707 url('../images/main/main_company_bg.jpg') center/cover no-repeat; }
+.category { margin-bottom: 24px; font-weight: 700; font-size: 15px; letter-spacing: .09em; text-transform: uppercase; }
+.company-info a { display: inline-block; margin-top: 42px; padding-bottom: 8px; border-bottom: 1px solid; }
+#product { background: #f6f6f4; color: #151619; padding-bottom: 30px; }
+#product .category { color: #af4b00; }
+.products { margin: 50px 0 80px; border-top: 2px solid; }
+details { border-bottom: 1px solid #bbb; }
+summary { padding: 18px 0; list-style: none; cursor: pointer; font-size: clamp(24px,3vw,52px); letter-spacing: -.04em; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; float: right; }
+details[open] summary::after { content: "−"; color: #dc6100; }
+details p, article p { color: #45474a; line-height: 1.8; padding-bottom: 26px; }
+.topics { display: grid; grid-template-columns: repeat(3,1fr); gap: 5vw; }
+article { border-top: 2px solid; scroll-margin-top: calc(var(--head) + 24px); }
+h3 { font-size: 28px; font-weight: bold; margin: 16px 0; }
+footer { margin-top: 60px; border-top: 1px solid #bbb; padding-top: 25px; justify-content: space-between; font-size: 13px; }
 
-@media (max-width: 1200px) {
-  .header {
-    box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.15);
-  }
-  .header .logo {
-    z-index: 2;
-  }
-  .header .logo a {
-    display: block;
-    padding: 15px 0;
-  }
-  .header .logo a img {
-    height: 30px;
-  }
-  .header .gnb {
-    position: absolute;
-    padding-top: 60px;
-    display: block;
-    left: 0;
-    height: 100vh;
-    width: 100%;
-    background-color: #fff;
-    color: #333;
-    justify-content: start;
-    visibility: hidden;
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path 0.4s, visibility 0.4s;
-  }
-  .header .gnb .list {
-    display: block;
-  }
-  .header .gnb .list .depth01 {
-    height: auto;
-    padding: 15px 0;
-    font-size: 18px;
-    font-weight: 500;
-    border-bottom: 1px solid #ccc;
-  }
-  .header .gnb .list .depth02 {
-    height: 0;
-    overflow: hidden;
-  }
-  .header .gnb .list li.on .depth02 {
-    height: auto;
-  }
-  .header .btn-all {
-    right: 10px;
-    z-index: 3;
-  }
-  .header .btn-all span {
-    width: 40px;
-    height: 3px;
-    transition: transform 0.3s;
-  }
-  .header.open .gnb {
-    visibility: visible;
-    clip-path: inset(0);
-  }
-  .header.open .logo .logo-white {
-    display: none;
-  }
-  .header.open .logo .logo-black {
-    display: block;
-  }
-  .header.open .btn-all span {
-    background-color: #000;
-  }
-  .header.open .btn-all span:nth-child(1) {
-    transform: translateY(10px) rotate(45deg);
-  }
-  .header.open .btn-all span:nth-child(3) {
-    transform: translateY(-10px) rotate(-45deg);
-  }
+@media (max-width: 900px) {
+  :root { --side: 6vw; --head: 64px; }
+  .header img { width: 88px; }
+  .btn-all { display: grid; align-content: center; justify-content: center; gap: 8px; }
+  .btn-all span { background: white; width: 26px; height: 2px; }
+  .open .btn-all span:first-child { transform: translateY(5px) rotate(45deg); }
+  .open .btn-all span:last-child { transform: translateY(-5px) rotate(-45deg); }
+  nav { display: none; position: absolute; inset: 100% 0 auto; background: #101114; padding: 10px var(--side) 24px; max-height: calc(100dvh - var(--head)); overflow: auto; }
+  .open nav, nav a { display: block; }
+  .topics { grid-template-columns: 1fr; }
+  .company-info { background-position: 72% center; background-image: linear-gradient(#0007,#0007),url('../images/main/main_company_bg.jpg'); }
+  .main-copy { font-size: 15vw; }
+  .scroll { display: none; }
+  .controls { gap: 6px; }
+  #prev { margin-left: 2px; }
+  .pagination { width: min(20vw,110px); }
 }
-@media (max-width: 768px) {
-  .header {
-    height: 60px;
-    background-color: #fff;
-    box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.15);
-  }
-  .header:before {
-    top: 59px;
-  }
-  .header .logo a {
-    padding: 15px 0;
-  }
-  .header .logo a .logo-white {
-    display: none;
-  }
-  .header .logo a .logo-black {
-    display: block;
-  }
-  .header .btn-all {
-    width: 60px;
-    height: 60px;
-  }
-  .header .btn-all span {
-    width: 40px;
-    left: 10px;
-    background-color: #000;
-  }
-  .main-visual .slogan {
-    left: 20px;
-    right: 20px;
-    bottom: 80px;
-  }
-  .main-visual .slogan .main-copy {
-    font-size: clamp(24px, 8vw, 60px);
-  }
-  .section01 {
-    padding: 20px;
-  }
-  .section01 .item-box .item {
-    width: 100%;
-  }
+@media (prefers-reduced-motion: reduce), (max-height: 520px) {
+  html { scroll-snap-type: none; scroll-behavior: auto; }
+  video { transition: none; }
 }

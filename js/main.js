@@ -1,109 +1,140 @@
+// 1. 메뉴의 화면 상태와 스크린 리더 상태를 함께 바꾼다.
 const header = document.querySelector(".header");
-const gnb = document.querySelector(".gnb");
-const btnAll = document.querySelector(".btn-all");
-// 화면 폭이 1200px 이하면 모바일로 봄 (CSS의 미디어쿼리와 같은 기준)
-const mobile = window.matchMedia("(max-width: 1200px)");
+const toggle = document.querySelector(".btn-all");
+const links = document.querySelectorAll("nav a");
 
-// PC: 메뉴에 마우스를 올리면 하위 메뉴 펼치기
-gnb.addEventListener("mouseenter", () => {
-  if (mobile.matches) return;
-  header.classList.add("active");
+function setMenu(open) {
+  header.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+}
+toggle.onclick = () => {
+  const open = !header.classList.contains("open");
+  setMenu(open);
+  if (open) links[0].focus();
+};
+document.addEventListener("click", (e) => {
+  if (!toggle.contains(e.target)) setMenu(false);
 });
-
-gnb.addEventListener("mouseleave", () => {
-  if (mobile.matches) return;
-  header.classList.remove("active");
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && header.classList.contains("open")) {
+    setMenu(false);
+    toggle.focus();
+  }
 });
-
-// 모바일: 햄버거 버튼을 누르면 메뉴 열고 닫기
-btnAll.addEventListener("click", () => {
-  const isOpen = header.classList.toggle("open");
-  btnAll.setAttribute("aria-expanded", isOpen);
-  // 메뉴를 닫을 때는 펼쳐 둔 하위 메뉴도 모두 접기
-  if (!isOpen) closeAllDepth02();
+header.addEventListener("focusout", (e) => {
+  if (e.relatedTarget && !header.contains(e.relatedTarget)) setMenu(false);
 });
+matchMedia("(max-width: 900px)").onchange = () => setMenu(false);
 
-// 모바일: 상위 메뉴를 누르면 하위 메뉴 펼치고 접기
-const depth01List = document.querySelectorAll(".gnb .depth01");
-
-depth01List.forEach((depth01) => {
-  depth01.addEventListener("click", (e) => {
-    if (!mobile.matches) return; // PC에서는 원래대로 링크 이동
-    e.preventDefault(); // 모바일에서는 페이지 이동 대신 하위 메뉴 펼치기
-
-    const li = depth01.parentElement;
-    const wasOpen = li.classList.contains("on");
-    closeAllDepth02(); // 다른 하위 메뉴는 접고
-    if (!wasOpen) li.classList.add("on"); // 누른 메뉴만 펼치기
+function updateHeader() {
+  header.classList.toggle("solid", window.scrollY > 24);
+  const sections = [...links].map(link => document.querySelector(link.hash));
+  const current = sections.filter(el => el.getBoundingClientRect().top <= innerHeight * .42).pop();
+  const target = sections.find(el => "#" + el.id === location.hash);
+  const inView = target && target.getBoundingClientRect().top >= 0 && target.getBoundingClientRect().top < innerHeight;
+  const active = "#" + (inView ? target : current || sections[0]).id;
+  links.forEach((link) => {
+    if (link.hash === active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
   });
-});
+}
+window.addEventListener("hashchange", updateHeader);
+window.addEventListener("scroll", updateHeader, { passive: true });
+updateHeader();
 
-function closeAllDepth02() {
-  document.querySelectorAll(".gnb .list > li.on").forEach((li) => {
-    li.classList.remove("on");
+// 2. 재생 의도와 화면 노출 여부를 분리하면 스크롤 후에도 일시 정지가 유지된다.
+const videos = document.querySelectorAll("video");
+const play = document.querySelector("#play");
+const bar = document.querySelector(".bar");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let index = 0;
+let paused = reduced.matches;
+let visible = false;
+
+function syncPlayback() {
+  const active = videos[index];
+  play.textContent = paused ? "▶" : "Ⅱ";
+  play.setAttribute("aria-label", paused ? "재생" : "일시 정지");
+  if (paused || !visible || document.hidden) {
+    active.pause();
+    return;
+  }
+  active.play().catch((error) => {
+    if (error.name === "AbortError" || active !== videos[index]) return;
+    paused = true;
+    syncPlayback();
   });
 }
 
-// ===== 메인 비주얼: 영상 2개 번갈아 재생 =====
-const videos = document.querySelectorAll(".main-visual video");
+// 3. 이전과 다음은 같은 함수에서 방향만 바꾼다.
+// 라이브러리 실습 페이지에서는 Swiper의 slideChange가 화면을 갱신한다.
+const slider = window.Swiper ? new Swiper(".swiper", {
+  effect: "fade", fadeEffect: { crossFade: true }, speed: reduced.matches ? 0 : 700,
+  rewind: true, allowTouchMove: false,
+  on: { slideChange(swiper) { showVideo(swiper.activeIndex); } }
+}) : null;
 
-const mainSwiper = new Swiper(".main-visual .swiper", {
-  effect: "fade", // 영상이 겹치면서 바뀌게
-  fadeEffect: { crossFade: true },
-  speed: 1000,
-  rewind: true, // 마지막 영상 다음엔 첫 영상으로 (1 → 2 → 1 → 2 ...)
-  allowTouchMove: false,
-  on: {
-    slideChange(swiper) {
-      playActiveVideo(swiper.activeIndex);
-      playSlogan();
-    },
-  },
-});
-
-// 지금 보이는 영상만 처음부터 재생하고, 나머지는 멈추기
-function playActiveVideo(index) {
-  videos.forEach((video, i) => {
-    if (i === index) {
-      video.currentTime = 0;
-      video.play().catch(() => {}); // 브라우저가 자동재생을 막아도 에러 없이 넘어가기
-    } else {
-      video.pause();
-    }
-  });
+function changeVideo(step) {
+  const next = (index + step + videos.length) % videos.length;
+  if (slider) slider.slideTo(next);
+  else showVideo(next);
 }
 
-// 영상이 끝나면 다음 영상으로 넘기기
+function showVideo(next) {
+  videos[index].pause();
+  videos[index].classList.remove("current");
+  index = next;
+  videos[index].currentTime = 0;
+  videos[index].classList.add("current");
+  document.querySelector("output").textContent = String(index + 1).padStart(2, "0");
+  bar.style.transform = "scaleX(0)";
+  syncPlayback();
+  reveal(".slogan");
+}
+document.querySelector("#prev").onclick = () => changeVideo(-1);
+document.querySelector("#next").onclick = () => changeVideo(1);
+play.onclick = () => {
+  paused = !paused;
+  syncPlayback();
+};
 videos.forEach((video) => {
-  video.addEventListener("ended", () => mainSwiper.slideNext());
+  video.onended = () => {
+    if (video === videos[index]) changeVideo(1);
+  };
+  video.ontimeupdate = () => {
+    if (video !== videos[index] || !video.duration) return;
+    bar.style.transform = "scaleX(" + video.currentTime / video.duration + ")";
+  };
 });
+document.addEventListener("visibilitychange", syncPlayback);
 
-// ===== 메인 비주얼: GSAP 글자 애니메이션 =====
-gsap.registerPlugin(SplitText);
-
-let mainCopySplit;
-
-function playSlogan() {
-  if (!mainCopySplit) return; // 아직 글자를 나누기 전이면 건너뛰기
-  // 글자가 아래에서 한 글자씩 올라오기
-  gsap.fromTo(
-    mainCopySplit.chars,
-    { yPercent: 110 },
-    { yPercent: 0, duration: 0.8, ease: "power3.out", stagger: 0.03, delay: 0.3 },
-  );
-  // 서브 문구는 조금 늦게 아래에서 떠오르기
-  gsap.fromTo(
-    ".main-visual .sub-copy",
-    { y: 30, opacity: 0 },
-    { y: 0, opacity: 1, duration: 0.8, ease: "power2.out", delay: 0.9 },
-  );
-}
-
-// 폰트가 다 불러와진 뒤에 글자를 나눠야 위치가 정확함
-document.fonts.ready.then(() => {
-  mainCopySplit = SplitText.create(".main-visual .main-copy", {
-    type: "words, chars", // 단어 → 글자 단위로 나누기
-    mask: "words", // 단어 바깥으로 나간 글자는 안 보이게 (아래에서 올라오는 효과)
+// 4. 제목과 설명을 순서대로 표시한다. 화면 밖에서는 영상도 멈춘다.
+function reveal(selector) {
+  if (reduced.matches) return;
+  if (window.gsap) {
+    const timeline = gsap.timeline();
+    timeline.fromTo(selector + " > *", { y: 32, opacity: 0 },
+      { y: 0, opacity: 1, duration: .75, stagger: .13, ease: "power3.out", overwrite: true });
+    return;
+  }
+  document.querySelectorAll(selector + " > *").forEach((el, i) => {
+    el.getAnimations().forEach((animation) => animation.cancel());
+    el.animate([{opacity: 0, transform: "translateY(32px)"}, {opacity: 1, transform: "translateY(0)"}],
+      {duration: 750, delay: i * 130, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards"});
   });
-  playSlogan();
-});
+}
+const observer = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (entry.target.id === "home") {
+      visible = entry.intersectionRatio >= 0.25;
+      syncPlayback();
+      if (visible) reveal(".slogan");
+    } else if (entry.intersectionRatio >= 0.25) {
+      reveal(".company-info div");
+      observer.unobserve(entry.target);
+    }
+  }
+}, {threshold: 0.25});
+observer.observe(document.querySelector("#home"));
+observer.observe(document.querySelector("#company"));

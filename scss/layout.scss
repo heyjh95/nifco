@@ -1,284 +1,75 @@
-@use "vars";
-@use "mixins";
+/* 1. 공통 레이아웃 */
+:root { --side: 8vw; --accent: #ff8126; --head: 84px; }
+html { scroll-snap-type: y proximity; }
+body { background: #101114; color: white; font-family: Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+section { position: relative; scroll-snap-align: start; min-height: 100vh; min-height: 100svh; padding: 120px var(--side); }
+.header, nav, .controls, footer { display: flex; align-items: center; }
+.header { position: fixed; inset: 0 0 auto; z-index: 5; height: var(--head); padding: 0 5vw; justify-content: space-between; border-bottom: 1px solid #ffffff38; background: linear-gradient(#0006, transparent); }
+.header.solid, .header.open { background: #101114; }
+.header img { width: 112px; }
+nav { gap: 3.2vw; }
+nav a { font-weight: 600; padding: 12px 0; }
+nav a:hover, nav a[aria-current], h2 span, .category, summary:hover { color: var(--accent); }
+.btn-all { display: none; }
+button { width: 44px; height: 44px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-body {
-  font-family: "Pretendard", sans-serif;
+/* 2. 영상 위에 문구와 컨트롤을 쌓는다. */
+.main-visual, .company-info { display: flex; align-items: center; isolation: isolate; }
+.swiper, .swiper-wrapper, video, .main-visual::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+.swiper { z-index: -2; }
+video { object-fit: cover; opacity: 0; transition: opacity .75s; }
+video.current { opacity: 1; }
+.main-visual::before { content: ""; z-index: -1; background: linear-gradient(90deg,#0309129c,transparent 90%),linear-gradient(0deg,#030912b0,transparent 45%); }
+h2 { font-weight: 700; letter-spacing: -.06em; line-height: .98; font-size: clamp(40px,6.3vw,110px); }
+.main-copy { font-size: clamp(46px,min(10vw,16vh),170px); }
+h2 + p { margin-top: 28px; font-size: clamp(16px,1.55vw,26px); line-height: 1.65; }
+.controls, .scroll { position: absolute; bottom: 7vh; height: 44px; }
+.controls { gap: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.controls button { font-size: 22px; border: 1px solid #ffffff70; border-radius: 50%; }
+.controls button:hover { background: #ffffff32; }
+#play { font-size: 14px; }
+#prev { margin-left: 16px; }
+.pagination { width: 14vw; height: 3px; background: #ffffff50; }
+.bar { display: block; height: 100%; transform-origin: left; transform: scaleX(0); background: var(--accent); }
+.scroll { right: var(--side); line-height: 44px; }
+
+/* 3. 회사 소개와 제품 분야 */
+.company-info { background: #070707 url('../images/main/main_company_bg.jpg') center/cover no-repeat; }
+.category { margin-bottom: 24px; font-weight: 700; font-size: 15px; letter-spacing: .09em; text-transform: uppercase; }
+.company-info a { display: inline-block; margin-top: 42px; padding-bottom: 8px; border-bottom: 1px solid; }
+#product { background: #f6f6f4; color: #151619; padding-bottom: 30px; }
+#product .category { color: #af4b00; }
+.products { margin: 50px 0 80px; border-top: 2px solid; }
+details { border-bottom: 1px solid #bbb; }
+summary { padding: 18px 0; list-style: none; cursor: pointer; font-size: clamp(24px,3vw,52px); letter-spacing: -.04em; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; float: right; }
+details[open] summary::after { content: "−"; color: #dc6100; }
+details p, article p { color: #45474a; line-height: 1.8; padding-bottom: 26px; }
+.topics { display: grid; grid-template-columns: repeat(3,1fr); gap: 5vw; }
+article { border-top: 2px solid; scroll-margin-top: calc(var(--head) + 24px); }
+h3 { font-size: 28px; font-weight: bold; margin: 16px 0; }
+footer { margin-top: 60px; border-top: 1px solid #bbb; padding-top: 25px; justify-content: space-between; font-size: 13px; }
+
+@media (max-width: 900px) {
+  :root { --side: 6vw; --head: 64px; }
+  .header img { width: 88px; }
+  .btn-all { display: grid; align-content: center; justify-content: center; gap: 8px; }
+  .btn-all span { background: white; width: 26px; height: 2px; }
+  .open .btn-all span:first-child { transform: translateY(5px) rotate(45deg); }
+  .open .btn-all span:last-child { transform: translateY(-5px) rotate(-45deg); }
+  nav { display: none; position: absolute; inset: 100% 0 auto; background: #101114; padding: 10px var(--side) 24px; max-height: calc(100dvh - var(--head)); overflow: auto; }
+  .open nav, nav a { display: block; }
+  .topics { grid-template-columns: 1fr; }
+  .company-info { background-position: 72% center; background-image: linear-gradient(#0007,#0007),url('../images/main/main_company_bg.jpg'); }
+  .main-copy { font-size: 15vw; }
+  .scroll { display: none; }
+  .controls { gap: 6px; }
+  #prev { margin-left: 2px; }
+  .pagination { width: min(20vw,110px); }
 }
-.header {
-  //영상 위에 겹치기
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 10;
-  color: #fff; //메뉴 글자 흰색
-  .logo {
-    position: absolute;
-    left: 50px;
-    a {
-      img {
-        height: 60px;
-      }
-      //영상 위에서는 흰 로고, 흰 배경 위에서는 검은 로고
-      .logo-black {
-        display: none;
-      }
-    }
-  }
-  .gnb {
-    display: flex;
-    justify-content: center;
-    .list {
-      display: flex;
-      .depth01 {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100px;
-        padding: 0 50px;
-        font-size: 20px;
-        font-weight: 700;
-      }
-      .depth02 {
-        height: 0;
-        overflow: hidden;
-        li {
-          a {
-            text-align: center;
-            display: block;
-            padding: 10px 0;
-          }
-        }
-      }
-    }
-  }
-  transition:
-    background-color 0.3s,
-    color 0.3s;
-  //마우스를 올리면 하위 메뉴 펼치기
-  &.active {
-    //영상 위에서도 글자가 잘 읽히게 흰 배경 깔기
-    background-color: #fff;
-    color: #333;
-    .logo {
-      .logo-white {
-        display: none;
-      }
-      .logo-black {
-        display: block;
-      }
-    }
-    .gnb {
-      .list {
-        .depth02 {
-          height: auto;
-        }
-      }
-    }
-    .btn-all {
-      span {
-        background-color: #000;
-      }
-    }
-  }
-  .btn-all {
-    width: 100px;
-    height: 100px;
-    position: absolute;
-    top: 0;
-    right: 50px;
-    //border: 1px solid #000;
-    span {
-      position: absolute;
-      display: block;
-      width: 60px;
-      height: 4px;
-      background-color: #fff;
-      left: 10px;
-      &:nth-child(1) {
-        top: 38px;
-      }
-      &:nth-child(2) {
-        top: 48px;
-        display: none;
-      }
-      &:nth-child(3) {
-        top: 58px;
-      }
-    }
-  }
-}
-.main-visual {
-  position: relative; //.slogan의 위치 기준
-  .swiper {
-    height: 100vh;
-  }
-  video {
-    display: block;
-    width: 100%;
-    height: 100vh;
-    object-fit: cover;
-    object-position: center;
-  }
-  .slogan {
-    position: absolute;
-    color: #fff;
-    right: 100px;
-    bottom: 150px;
-    z-index: 2;
-    text-align: right;
-    .main-copy {
-      font-size: clamp(32px, 10vw, 92px);
-      font-weight: 700;
-      line-height: 1.2;
-    }
-    .sub-copy {
-      font-size: clamp(18px, 5vw, 36px);
-    }
-  }
-}
-//1200보다 작아지면
-@media (max-width: 1200px) {
-  //로고의 높이를 40px로 바꾸고
-  //gnb가 로고를 가리지 않게
-  .header {
-    box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.15);
-    .logo {
-      z-index: 2;
-      a {
-        display: block;
-        padding: 15px 0;
-        img {
-          height: 30px;
-        }
-      }
-    }
-    .gnb {
-      position: absolute;
-      padding-top: 60px;
-      display: block;
-      left: 0;
-      height: 100vh;
-      width: 100%;
-      background-color: #fff;
-      color: #333; //흰 배경 메뉴판이라 글자는 어둡게
-      justify-content: start;
-      //평소에는 숨겨 두기
-      visibility: hidden;
-      clip-path: inset(0 0 100% 0); //아래쪽을 100% 잘라서 안 보이게
-      transition:
-        clip-path 0.4s,
-        visibility 0.4s;
-      .list {
-        display: block;
-        .depth01 {
-          height: auto;
-          padding: 15px 0;
-          font-size: 18px;
-          font-weight: 500;
-          border-bottom: 1px solid #ccc;
-        }
-        .depth02 {
-          height: 0;
-          overflow: hidden;
-        }
-        //상위 메뉴를 누르면 하위 메뉴 펼치기
-        li.on {
-          .depth02 {
-            height: auto;
-          }
-        }
-      }
-    }
-    .btn-all {
-      right: 10px;
-      z-index: 3;
-      span {
-        width: 40px;
-        height: 3px;
-        transition: transform 0.3s;
-      }
-    }
-    //햄버거 버튼을 누르면 메뉴 열기
-    &.open {
-      .gnb {
-        visibility: visible;
-        clip-path: inset(0); //잘린 부분을 없애서 위에서 아래로 펼쳐지게
-      }
-      //메뉴판이 흰색이라 로고와 X 버튼은 검은색으로
-      .logo {
-        .logo-white {
-          display: none;
-        }
-        .logo-black {
-          display: block;
-        }
-      }
-      //햄버거 모양을 X 모양으로
-      .btn-all {
-        span {
-          background-color: #000;
-          &:nth-child(1) {
-            transform: translateY(10px) rotate(45deg);
-          }
-          &:nth-child(3) {
-            transform: translateY(-10px) rotate(-45deg);
-          }
-        }
-      }
-    }
-  }
-}
-@media (max-width: 768px) {
-  //768px작아지면
-  .header {
-    height: 60px;
-    background-color: #fff;
-    // border-bottom: 1px solid #f00;
-    box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.15);
-    &:before {
-      top: 59px;
-    }
-    .logo {
-      a {
-        padding: 15px 0;
-        //헤더 배경이 흰색이라 검은 로고로
-        .logo-white {
-          display: none;
-        }
-        .logo-black {
-          display: block;
-        }
-      }
-    }
-    .btn-all {
-      width: 60px;
-      height: 60px;
-      span {
-        width: 40px;
-        left: 10px;
-        background-color: #000;
-      }
-    }
-  }
-  //좁은 화면에서는 문구 양옆 여백을 줄이기
-  .main-visual {
-    .slogan {
-      left: 20px;
-      right: 20px;
-      bottom: 80px;
-      //"Wowing the world"가 한 줄에 들어가게 글자 크기 줄이기
-      .main-copy {
-        font-size: clamp(24px, 8vw, 60px);
-      }
-    }
-  }
-  .section01 {
-    padding: 20px;
-    .item-box {
-      .item {
-        width: 100%;
-      }
-    }
-  }
+@media (prefers-reduced-motion: reduce), (max-height: 520px) {
+  html { scroll-snap-type: none; scroll-behavior: auto; }
+  video { transition: none; }
 }
