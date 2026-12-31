@@ -1,94 +1,206 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>NIFCO Korea | 니프코코리아</title>
-    <meta name="description" content="니프코코리아의 정밀 플라스틱 기술과 제품 분야를 소개합니다." />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="nifco" />
+    <meta property="og:description" content="30년 안과학기술 루시드코리아 , 자는동안 착용하고 하루종일 선명하게 우리아이 근시관리는 루시드코리아 " />
+    <meta property="og:image" content="https://jjang051jhta.github.io/nifco/images/common/og-image.jpg" />
+    <meta property="og:url" content="https://jjang051jhta.github.io/nifco" />
+    <meta property="og:site_name" content="nifco" />
+    <title>NIFCO</title>
+    <link rel="shortcut icon" href="../images/common/favicon.png" type="image/x-icon" />
+    <!-- css 초기화 -->
     <link rel="stylesheet" href="../css/reset.css" />
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=menu,exclamation,arrow_forward"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
     <link rel="stylesheet" href="../css/layout.css" />
-    <script defer src="../js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
+    <script src="../js/main.js" defer></script>
   </head>
   <body>
     <header class="header">
-      <h1>
-        <a href="#home"><img src="../images/common/logo.svg" alt="NIFCO 홈" /></a>
+      <h1 class="logo">
+        <a href="">
+          <img src="../images/common/logo-black.svg" alt="" />
+        </a>
       </h1>
-      <nav id="menu" aria-label="주 메뉴">
-        <a href="#home">Home</a>
-        <a href="#company">Company</a>
-        <a href="#product">Product</a>
-        <a href="#research">R&amp;D</a>
-        <a href="#esg">ESG</a>
-        <a href="#career">Career</a>
+      <nav class="gnb">
+        <ul class="list">
+          <li>
+            <a href="" class="depth01">Company</a>
+            <ul class="depth02">
+              <li><a href="">회사개요</a></li>
+              <li><a href="">CEO인사말</a></li>
+              <li><a href="">경영이념</a></li>
+              <li><a href="">인증현황</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="" class="depth01">Product</a>
+            <ul class="depth02">
+              <li><a href="">Mobility</a></li>
+              <li><a href="">Non-Mobility</a></li>
+              <li><a href="">Air Vent</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="" class="depth01">R&D</a>
+            <ul class="depth02">
+              <li><a href="">연구분야</a></li>
+              <li><a href="">스마트 제조혁신</a></li>
+              <li><a href="">지속가능 개선활동</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="" class="depth01">ESG</a>
+            <ul class="depth02">
+              <li><a href="">ESG 전략</a></li>
+              <li><a href="">Environment</a></li>
+              <li><a href="">Social</a></li>
+              <li><a href="">Governance</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <a href="" class="depth01">Career</a>
+            <ul class="depth02">
+              <li><a href="">채용정보</a></li>
+              <li><a href="">직무소개</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="" class="depth01">Contact Us</a>
+            <ul class="depth02">
+              <li><a href="">상담 문의</a></li>
+              <li><a href="">사업장소개</a></li>
+              <li><a href="">뉴스</a></li>
+              <li><a href="">스토리</a></li>
+            </ul>
+          </li>
+        </ul>
       </nav>
-      <button class="btn-all" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기">
-        <span></span><span></span>
+      <button class="btn-all">
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
     </header>
-    <main>
-      <section class="main-visual" id="home" aria-label="대표 영상">
-        <div class="swiper" aria-hidden="true">
-          <div class="swiper-wrapper">
-            <video class="swiper-slide current" src="../images/main/visual01.mp4" muted playsinline></video>
-            <video class="swiper-slide" src="../images/main/visual02.mp4" muted playsinline preload="metadata"></video>
+    <div class="full-page">
+      <main class="swiper-wrapper">
+        <div class="main-visual swiper-slide">
+          <div class="slogan">
+            <p class="main-copy">Wowing the world</p>
+            <p class="sub-copy">최고의 기술로 세계를 향하여</p>
+          </div>
+          <ul class="swiper-wrapper">
+            <li class="swiper-slide">
+              <video src="../images/main/video01.mp4" muted loop playsinline></video>
+            </li>
+            <li class="swiper-slide">
+              <video src="../images/main/video02.mp4" muted loop playsinline></video>
+            </li>
+          </ul>
+          <div class="pagination">
+            <span class="bar"></span>
           </div>
         </div>
-        <div class="slogan">
-          <h2 class="main-copy">Wowing<br />the world<span>.</span></h2>
-          <p>최고의 기술로 세계를 향하여</p>
-        </div>
-        <div class="controls">
-          <output>01</output>
-          <div class="pagination"><span class="bar"></span></div>
-          <span>02</span>
-          <button aria-label="이전 영상" id="prev">←</button>
-          <button aria-label="일시 정지" id="play">Ⅱ</button>
-          <button aria-label="다음 영상" id="next">→</button>
-        </div>
-        <a class="scroll" href="#company">Scroll down　↓</a>
-      </section>
-      <section class="company-info" id="company">
-        <div>
-          <p class="category">Company info</p>
-          <h2>Nifco makes<br />ideas a reality<span>.</span></h2>
-          <p>정밀한 플라스틱 솔루션으로 더 가볍고,<br />더 효율적인 모빌리티의 미래를 만드는 니프코코리아</p>
-          <a href="#product">제품 분야 살펴보기　↓</a>
-        </div>
-      </section>
-      <section id="product">
-        <p class="category">Product</p>
-        <h2>제품 분야<span>.</span></h2>
-        <div class="products">
-          <details open name="products">
-            <summary>Mobility</summary>
-            <p>자동차 내장재와 배선을 고정하는 작은 부품은 조립이 쉽고 주행 중 진동에도 단단히 고정돼야 합니다.</p>
-          </details>
-          <details name="products">
-            <summary>Non-Mobility</summary>
-            <p>가방과 아웃도어 용품의 버클은 한 손으로 쉽게 풀면서도 힘을 받을 때는 단단히 맞물려야 합니다.</p>
-          </details>
-          <details name="products">
-            <summary>Air Vent</summary>
-            <p>자동차 송풍구의 날개는 손끝의 움직임에 따라 바람의 방향과 양을 조절합니다.</p>
-          </details>
-        </div>
-        <div class="topics">
-          <article id="research">
-            <h3>R&amp;D</h3>
-            <p>작은 결합부의 구조와 소재를 바꾸면 조립에 필요한 힘과 내구성이 어떻게 달라질까요?</p>
-          </article>
-          <article id="esg">
-            <h3>ESG</h3>
-            <p>부품을 가볍게 만들고 쉽게 분리할 수 있도록 설계하면 소재 사용량을 줄이고 재활용을 돕습니다.</p>
-          </article>
-          <article id="career">
-            <h3>Career</h3>
-            <p>제품 설계는 부품의 형태를 정하고, 생산기술은 제조 공정을 설계하며, 품질관리는 완성품을 검사합니다.</p>
-          </article>
-        </div>
-        <footer>NIFCO KOREA · 학습용 페이지 <a href="#home">맨 위로 ↑</a></footer>
-      </section>
-    </main>
+        <section class="section company-info swiper-slide">
+          <div class="title-box">
+            <h2 class="category">Company info</h2>
+            <p class="main-txt">Nifco makes ideas a reality</p>
+            <p class="sub-txt">정밀한 플라스틱 솔루션으로 더 가볍고, <br class="pc-br" />더 효율적인 모빌리티의 미래를 만드는 니프코코리아</p>
+            <a href="" class="btn-more">
+              <span class="txt">Discover more</span>
+              <span class="icon"><span class="material-symbols-outlined"> arrow_forward </span> </span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      const bar = document.querySelector(".main-visual .pagination .bar");
+
+      gsap.registerPlugin(SplitText);
+      SplitText.create(".slogan .main-copy", { type: "chars", tag: "span" });
+      SplitText.create(".slogan .sub-copy", { type: "chars", tag: "span" });
+      SplitText.create(".company-info .main-txt", { type: "chars", tag: "span" });
+
+      const sloganTL = gsap.timeline({ paused: true });
+      sloganTL
+        .from(".slogan .main-copy span", { y: 120, duration: 1, ease: "power3.out", stagger: 0.05 })
+        .from(".slogan .sub-copy span", { y: 120, duration: 1, ease: "power3.out", stagger: 0.05 }, "-=1");
+
+      const companyInfoTL = gsap.timeline({});
+      companyInfoTL.from(".company-info .main-txt span", { y: 120, duration: 1, ease: "power3.out", stagger: 0.05 });
+
+      const videos = document.querySelectorAll(".main-visual video");
+      console.log(videos);
+      function playVideo(index) {
+        videos.forEach((video) => {
+          video.pause();
+        });
+        videos[index].currentTime = 0;
+        videos[index].play();
+      }
+      new Swiper(".main-visual", {
+        effect: "fade",
+        speed: 1000,
+        fadeEffect: {
+          crossFade: true,
+        },
+        autoplay: {
+          delay: 5000,
+          waitForTransition: true,
+        },
+        // pagination: {
+        //   el: ".main-visual .pagination",
+        //   type: "progressbar",
+        // },
+        loop: true,
+        //swiper event처리
+        on: {
+          init: (swiper) => {
+            console.log("나는 시작하자 마자 실행되는 스와이퍼 이벤트 입니다.");
+            playVideo(swiper.realIndex);
+            sloganTL.play();
+          },
+          realIndexChange: (swiper) => {
+            playVideo(swiper.realIndex);
+            sloganTL.restart();
+          },
+          autoplayTimeLeft: (swiper, timeLeft, percentage) => {
+            //console.log("남은 시간 : ", timeLeft, "===", "percent : ", percentage);
+            //보간법 interpolation
+            //if (swiper.animation) return;
+            //const progress = Math.min((7000 - timeLeft) / 5000, 1);
+            //bar.style.transform = `scaleX(${progress})`;
+            bar.style.transform = `scaleX(${1 - percentage})`;
+          },
+        },
+      });
+
+      new Swiper(".full-page", {
+        direction: "vertical",
+        slidesPerView: 1,
+        speed: 1500,
+        mousewheel: {
+          enabled: true,
+          forceToAxis: true,
+        },
+      });
+    </script>
   </body>
 </html>
