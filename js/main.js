@@ -29,9 +29,9 @@ matchMedia("(max-width: 900px)").onchange = () => setMenu(false);
 
 function updateHeader() {
   header.classList.toggle("solid", window.scrollY > 24);
-  const sections = [...links].map(link => document.querySelector(link.hash));
-  const current = sections.filter(el => el.getBoundingClientRect().top <= innerHeight * .42).pop();
-  const target = sections.find(el => "#" + el.id === location.hash);
+  const sections = [...links].map((link) => document.querySelector(link.hash));
+  const current = sections.filter((el) => el.getBoundingClientRect().top <= innerHeight * 0.42).pop();
+  const target = sections.find((el) => "#" + el.id === location.hash);
   const inView = target && target.getBoundingClientRect().top >= 0 && target.getBoundingClientRect().top < innerHeight;
   const active = "#" + (inView ? target : current || sections[0]).id;
   links.forEach((link) => {
@@ -69,11 +69,20 @@ function syncPlayback() {
 
 // 3. 이전과 다음은 같은 함수에서 방향만 바꾼다.
 // 라이브러리 실습 페이지에서는 Swiper의 slideChange가 화면을 갱신한다.
-const slider = window.Swiper ? new Swiper(".swiper", {
-  effect: "fade", fadeEffect: { crossFade: true }, speed: reduced.matches ? 0 : 700,
-  rewind: true, allowTouchMove: false,
-  on: { slideChange(swiper) { showVideo(swiper.activeIndex); } }
-}) : null;
+const slider = window.Swiper
+  ? new Swiper(".swiper", {
+      effect: "fade",
+      fadeEffect: { crossFade: true },
+      speed: reduced.matches ? 0 : 700,
+      rewind: true,
+      allowTouchMove: false,
+      on: {
+        slideChange(swiper) {
+          showVideo(swiper.activeIndex);
+        },
+      },
+    })
+  : null;
 
 function changeVideo(step) {
   const next = (index + step + videos.length) % videos.length;
@@ -114,27 +123,49 @@ function reveal(selector) {
   if (reduced.matches) return;
   if (window.gsap) {
     const timeline = gsap.timeline();
-    timeline.fromTo(selector + " > *", { y: 32, opacity: 0 },
-      { y: 0, opacity: 1, duration: .75, stagger: .13, ease: "power3.out", overwrite: true });
+    timeline.fromTo(
+      selector + " > *",
+      { y: 32, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.75, stagger: 0.13, ease: "power3.out", overwrite: true },
+    );
     return;
   }
   document.querySelectorAll(selector + " > *").forEach((el, i) => {
     el.getAnimations().forEach((animation) => animation.cancel());
-    el.animate([{opacity: 0, transform: "translateY(32px)"}, {opacity: 1, transform: "translateY(0)"}],
-      {duration: 750, delay: i * 130, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards"});
+    el.animate(
+      [
+        { opacity: 0, transform: "translateY(32px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ],
+      { duration: 750, delay: i * 130, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" },
+    );
   });
 }
-const observer = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (entry.target.id === "home") {
-      visible = entry.intersectionRatio >= 0.25;
-      syncPlayback();
-      if (visible) reveal(".slogan");
-    } else if (entry.intersectionRatio >= 0.25) {
-      reveal(".company-info div");
-      observer.unobserve(entry.target);
+const observer = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (entry.target.id === "home") {
+        visible = entry.intersectionRatio >= 0.25;
+        syncPlayback();
+        if (visible) reveal(".slogan");
+      } else if (entry.intersectionRatio >= 0.25) {
+        reveal(".company-info div");
+        observer.unobserve(entry.target);
+      }
     }
-  }
-}, {threshold: 0.25});
+  },
+  { threshold: 0.25 },
+);
 observer.observe(document.querySelector("#home"));
 observer.observe(document.querySelector("#company"));
+
+const number01 = document.querySlector(".number01");
+const digits = number01.textContent.split(""); //(digits+1) 1985+1 / split("") 1 9 8 5 / split("/") 1/9/8/5
+//split("구분자")은 괄호안에 구분자를 통해서 글자를 찢어서 배열로 반환한다.
+//만약 아무것도 쓰지 않으면 글자를 공백으로 쪼개준다.
+console.log(digits);
+// console.log(Number(digits) + 1); 넘버 함수를 쓰면  숫자로 바뀔 수 있다.
+number01.innerHTML = "";
+digits.forEach((digit,index) => {
+  console.log(digit,"===" index);
+});

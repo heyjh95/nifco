@@ -1,72 +1,94 @@
 <!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>NIFCO Korea | 니프코코리아</title>
-  <meta name="description" content="니프코코리아의 정밀 플라스틱 기술과 제품 분야를 소개합니다.">
-  <link rel="stylesheet" href="../css/reset.css">
-  <link rel="stylesheet" href="../css/layout.css">
-  <script defer src="../js/main.js"></script>
-</head>
-<body>
-  <header class="header">
-    <h1><a href="#home"><img src="../images/common/logo.svg" alt="NIFCO 홈"></a></h1>
-    <nav id="menu" aria-label="주 메뉴">
-      <a href="#home">Home</a>
-      <a href="#company">Company</a>
-      <a href="#product">Product</a>
-      <a href="#research">R&amp;D</a>
-      <a href="#esg">ESG</a>
-      <a href="#career">Career</a>
-    </nav>
-    <button class="btn-all" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><span></span><span></span></button>
-  </header>
-  <main>
-    <section class="main-visual" id="home" aria-label="대표 영상">
-      <div class="swiper" aria-hidden="true">
-        <div class="swiper-wrapper">
-          <video class="swiper-slide current" src="../images/main/visual01.mp4" muted playsinline></video>
-          <video class="swiper-slide" src="../images/main/visual02.mp4" muted playsinline preload="metadata"></video>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NIFCO Korea | 니프코코리아</title>
+    <meta name="description" content="니프코코리아의 정밀 플라스틱 기술과 제품 분야를 소개합니다." />
+    <link rel="stylesheet" href="../css/reset.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <script defer src="../js/main.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <h1>
+        <a href="#home"><img src="../images/common/logo.svg" alt="NIFCO 홈" /></a>
+      </h1>
+      <nav id="menu" aria-label="주 메뉴">
+        <a href="#home">Home</a>
+        <a href="#company">Company</a>
+        <a href="#product">Product</a>
+        <a href="#research">R&amp;D</a>
+        <a href="#esg">ESG</a>
+        <a href="#career">Career</a>
+      </nav>
+      <button class="btn-all" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기">
+        <span></span><span></span>
+      </button>
+    </header>
+    <main>
+      <section class="main-visual" id="home" aria-label="대표 영상">
+        <div class="swiper" aria-hidden="true">
+          <div class="swiper-wrapper">
+            <video class="swiper-slide current" src="../images/main/visual01.mp4" muted playsinline></video>
+            <video class="swiper-slide" src="../images/main/visual02.mp4" muted playsinline preload="metadata"></video>
+          </div>
         </div>
-      </div>
-      <div class="slogan">
-        <h2 class="main-copy">Wowing<br>the world<span>.</span></h2>
-        <p>최고의 기술로 세계를 향하여</p>
-      </div>
-      <div class="controls">
-        <output>01</output>
-        <div class="pagination"><span class="bar"></span></div>
-        <span>02</span>
-        <button aria-label="이전 영상" id="prev">←</button>
-        <button aria-label="일시 정지" id="play">Ⅱ</button>
-        <button aria-label="다음 영상" id="next">→</button>
-      </div>
-      <a class="scroll" href="#company">Scroll down　↓</a>
-    </section>
-    <section class="company-info" id="company">
-      <div>
-        <p class="category">Company info</p>
-        <h2>Nifco makes<br>ideas a reality<span>.</span></h2>
-        <p>정밀한 플라스틱 솔루션으로 더 가볍고,<br>더 효율적인 모빌리티의 미래를 만드는 니프코코리아</p>
-        <a href="#product">제품 분야 살펴보기　↓</a>
-      </div>
-    </section>
-    <section id="product">
-      <p class="category">Product</p>
-      <h2>제품 분야<span>.</span></h2>
-      <div class="products">
-        <details open name="products"><summary>Mobility</summary><p>자동차 내장재와 배선을 고정하는 작은 부품은 조립이 쉽고 주행 중 진동에도 단단히 고정돼야 합니다.</p></details>
-        <details name="products"><summary>Non-Mobility</summary><p>가방과 아웃도어 용품의 버클은 한 손으로 쉽게 풀면서도 힘을 받을 때는 단단히 맞물려야 합니다.</p></details>
-        <details name="products"><summary>Air Vent</summary><p>자동차 송풍구의 날개는 손끝의 움직임에 따라 바람의 방향과 양을 조절합니다.</p></details>
-      </div>
-      <div class="topics">
-        <article id="research"><h3>R&amp;D</h3><p>작은 결합부의 구조와 소재를 바꾸면 조립에 필요한 힘과 내구성이 어떻게 달라질까요?</p></article>
-        <article id="esg"><h3>ESG</h3><p>부품을 가볍게 만들고 쉽게 분리할 수 있도록 설계하면 소재 사용량을 줄이고 재활용을 돕습니다.</p></article>
-        <article id="career"><h3>Career</h3><p>제품 설계는 부품의 형태를 정하고, 생산기술은 제조 공정을 설계하며, 품질관리는 완성품을 검사합니다.</p></article>
-      </div>
-      <footer>NIFCO KOREA · 학습용 페이지 <a href="#home">맨 위로 ↑</a></footer>
-    </section>
-  </main>
-</body>
+        <div class="slogan">
+          <h2 class="main-copy">Wowing<br />the world<span>.</span></h2>
+          <p>최고의 기술로 세계를 향하여</p>
+        </div>
+        <div class="controls">
+          <output>01</output>
+          <div class="pagination"><span class="bar"></span></div>
+          <span>02</span>
+          <button aria-label="이전 영상" id="prev">←</button>
+          <button aria-label="일시 정지" id="play">Ⅱ</button>
+          <button aria-label="다음 영상" id="next">→</button>
+        </div>
+        <a class="scroll" href="#company">Scroll down　↓</a>
+      </section>
+      <section class="company-info" id="company">
+        <div>
+          <p class="category">Company info</p>
+          <h2>Nifco makes<br />ideas a reality<span>.</span></h2>
+          <p>정밀한 플라스틱 솔루션으로 더 가볍고,<br />더 효율적인 모빌리티의 미래를 만드는 니프코코리아</p>
+          <a href="#product">제품 분야 살펴보기　↓</a>
+        </div>
+      </section>
+      <section id="product">
+        <p class="category">Product</p>
+        <h2>제품 분야<span>.</span></h2>
+        <div class="products">
+          <details open name="products">
+            <summary>Mobility</summary>
+            <p>자동차 내장재와 배선을 고정하는 작은 부품은 조립이 쉽고 주행 중 진동에도 단단히 고정돼야 합니다.</p>
+          </details>
+          <details name="products">
+            <summary>Non-Mobility</summary>
+            <p>가방과 아웃도어 용품의 버클은 한 손으로 쉽게 풀면서도 힘을 받을 때는 단단히 맞물려야 합니다.</p>
+          </details>
+          <details name="products">
+            <summary>Air Vent</summary>
+            <p>자동차 송풍구의 날개는 손끝의 움직임에 따라 바람의 방향과 양을 조절합니다.</p>
+          </details>
+        </div>
+        <div class="topics">
+          <article id="research">
+            <h3>R&amp;D</h3>
+            <p>작은 결합부의 구조와 소재를 바꾸면 조립에 필요한 힘과 내구성이 어떻게 달라질까요?</p>
+          </article>
+          <article id="esg">
+            <h3>ESG</h3>
+            <p>부품을 가볍게 만들고 쉽게 분리할 수 있도록 설계하면 소재 사용량을 줄이고 재활용을 돕습니다.</p>
+          </article>
+          <article id="career">
+            <h3>Career</h3>
+            <p>제품 설계는 부품의 형태를 정하고, 생산기술은 제조 공정을 설계하며, 품질관리는 완성품을 검사합니다.</p>
+          </article>
+        </div>
+        <footer>NIFCO KOREA · 학습용 페이지 <a href="#home">맨 위로 ↑</a></footer>
+      </section>
+    </main>
+  </body>
 </html>

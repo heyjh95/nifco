@@ -1,75 +1,307 @@
 /* 1. 공통 레이아웃 */
-:root { --side: 8vw; --accent: #ff8126; --head: 84px; }
-html { scroll-snap-type: y proximity; }
-body { background: #101114; color: white; font-family: Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
-section { position: relative; scroll-snap-align: start; min-height: 100vh; min-height: 100svh; padding: 120px var(--side); }
-.header, nav, .controls, footer { display: flex; align-items: center; }
-.header { position: fixed; inset: 0 0 auto; z-index: 5; height: var(--head); padding: 0 5vw; justify-content: space-between; border-bottom: 1px solid #ffffff38; background: linear-gradient(#0006, transparent); }
-.header.solid, .header.open { background: #101114; }
-.header img { width: 112px; }
-nav { gap: 3.2vw; }
-nav a { font-weight: 600; padding: 12px 0; }
-nav a:hover, nav a[aria-current], h2 span, .category, summary:hover { color: var(--accent); }
-.btn-all { display: none; }
-button { width: 44px; height: 44px; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+:root {
+  --side: 8vw;
+  --accent: #ff8126;
+  --head: 84px;
+}
+html {
+  scroll-snap-type: y proximity;
+}
+body {
+  background: #101114;
+  color: white;
+  font-family: Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+section {
+  position: relative;
+  scroll-snap-align: start;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 120px var(--side);
+}
+.header,
+nav,
+.controls,
+footer {
+  display: flex;
+  align-items: center;
+}
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  height: var(--head);
+  padding: 0 5vw;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff38;
+  background: linear-gradient(#0006, transparent);
+}
+.header.solid,
+.header.open {
+  background: #101114;
+}
+.header img {
+  width: 112px;
+}
+nav {
+  gap: 3.2vw;
+}
+nav a {
+  font-weight: 600;
+  padding: 12px 0;
+}
+nav a:hover,
+nav a[aria-current],
+h2 span,
+.category,
+summary:hover {
+  color: var(--accent);
+}
+.btn-all {
+  display: none;
+}
+button {
+  width: 44px;
+  height: 44px;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
 
 /* 2. 영상 위에 문구와 컨트롤을 쌓는다. */
-.main-visual, .company-info { display: flex; align-items: center; isolation: isolate; }
-.swiper, .swiper-wrapper, video, .main-visual::before { position: absolute; inset: 0; width: 100%; height: 100%; }
-.swiper { z-index: -2; }
-video { object-fit: cover; opacity: 0; transition: opacity .75s; }
-video.current { opacity: 1; }
-.main-visual::before { content: ""; z-index: -1; background: linear-gradient(90deg,#0309129c,transparent 90%),linear-gradient(0deg,#030912b0,transparent 45%); }
-h2 { font-weight: 700; letter-spacing: -.06em; line-height: .98; font-size: clamp(40px,6.3vw,110px); }
-.main-copy { font-size: clamp(46px,min(10vw,16vh),170px); }
-h2 + p { margin-top: 28px; font-size: clamp(16px,1.55vw,26px); line-height: 1.65; }
-.controls, .scroll { position: absolute; bottom: 7vh; height: 44px; }
-.controls { gap: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
-.controls button { font-size: 22px; border: 1px solid #ffffff70; border-radius: 50%; }
-.controls button:hover { background: #ffffff32; }
-#play { font-size: 14px; }
-#prev { margin-left: 16px; }
-.pagination { width: 14vw; height: 3px; background: #ffffff50; }
-.bar { display: block; height: 100%; transform-origin: left; transform: scaleX(0); background: var(--accent); }
-.scroll { right: var(--side); line-height: 44px; }
+.main-visual,
+.company-info {
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+}
+.swiper,
+.swiper-wrapper,
+video,
+.main-visual::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.swiper {
+  z-index: -2;
+}
+video {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.75s;
+}
+video.current {
+  opacity: 1;
+}
+.main-visual::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #0309129c, transparent 90%), linear-gradient(0deg, #030912b0, transparent 45%);
+}
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+  font-size: clamp(40px, 6.3vw, 110px);
+}
+.main-copy {
+  font-size: clamp(46px, min(10vw, 16vh), 170px);
+}
+h2 + p {
+  margin-top: 28px;
+  font-size: clamp(16px, 1.55vw, 26px);
+  line-height: 1.65;
+}
+.controls,
+.scroll {
+  position: absolute;
+  bottom: 7vh;
+  height: 44px;
+}
+.controls {
+  gap: 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.controls button {
+  font-size: 22px;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+}
+.controls button:hover {
+  background: #ffffff32;
+}
+#play {
+  font-size: 14px;
+}
+#prev {
+  margin-left: 16px;
+}
+.pagination {
+  width: 14vw;
+  height: 3px;
+  background: #ffffff50;
+}
+.bar {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--accent);
+}
+.scroll {
+  right: var(--side);
+  line-height: 44px;
+}
 
 /* 3. 회사 소개와 제품 분야 */
-.company-info { background: #070707 url('../images/main/main_company_bg.jpg') center/cover no-repeat; }
-.category { margin-bottom: 24px; font-weight: 700; font-size: 15px; letter-spacing: .09em; text-transform: uppercase; }
-.company-info a { display: inline-block; margin-top: 42px; padding-bottom: 8px; border-bottom: 1px solid; }
-#product { background: #f6f6f4; color: #151619; padding-bottom: 30px; }
-#product .category { color: #af4b00; }
-.products { margin: 50px 0 80px; border-top: 2px solid; }
-details { border-bottom: 1px solid #bbb; }
-summary { padding: 18px 0; list-style: none; cursor: pointer; font-size: clamp(24px,3vw,52px); letter-spacing: -.04em; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; float: right; }
-details[open] summary::after { content: "−"; color: #dc6100; }
-details p, article p { color: #45474a; line-height: 1.8; padding-bottom: 26px; }
-.topics { display: grid; grid-template-columns: repeat(3,1fr); gap: 5vw; }
-article { border-top: 2px solid; scroll-margin-top: calc(var(--head) + 24px); }
-h3 { font-size: 28px; font-weight: bold; margin: 16px 0; }
-footer { margin-top: 60px; border-top: 1px solid #bbb; padding-top: 25px; justify-content: space-between; font-size: 13px; }
+.company-info {
+  background: #070707 url("../images/main/main_company_bg.jpg") center/cover no-repeat;
+}
+.category {
+  margin-bottom: 24px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.company-info a {
+  display: inline-block;
+  margin-top: 42px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid;
+}
+#product {
+  background: #f6f6f4;
+  color: #151619;
+  padding-bottom: 30px;
+}
+#product .category {
+  color: #af4b00;
+}
+.products {
+  margin: 50px 0 80px;
+  border-top: 2px solid;
+}
+details {
+  border-bottom: 1px solid #bbb;
+}
+summary {
+  padding: 18px 0;
+  list-style: none;
+  cursor: pointer;
+  font-size: clamp(24px, 3vw, 52px);
+  letter-spacing: -0.04em;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: "+";
+  float: right;
+}
+details[open] summary::after {
+  content: "−";
+  color: #dc6100;
+}
+details p,
+article p {
+  color: #45474a;
+  line-height: 1.8;
+  padding-bottom: 26px;
+}
+.topics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5vw;
+}
+article {
+  border-top: 2px solid;
+  scroll-margin-top: calc(var(--head) + 24px);
+}
+h3 {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 16px 0;
+}
+footer {
+  margin-top: 60px;
+  border-top: 1px solid #bbb;
+  padding-top: 25px;
+  justify-content: space-between;
+  font-size: 13px;
+}
 
 @media (max-width: 900px) {
-  :root { --side: 6vw; --head: 64px; }
-  .header img { width: 88px; }
-  .btn-all { display: grid; align-content: center; justify-content: center; gap: 8px; }
-  .btn-all span { background: white; width: 26px; height: 2px; }
-  .open .btn-all span:first-child { transform: translateY(5px) rotate(45deg); }
-  .open .btn-all span:last-child { transform: translateY(-5px) rotate(-45deg); }
-  nav { display: none; position: absolute; inset: 100% 0 auto; background: #101114; padding: 10px var(--side) 24px; max-height: calc(100dvh - var(--head)); overflow: auto; }
-  .open nav, nav a { display: block; }
-  .topics { grid-template-columns: 1fr; }
-  .company-info { background-position: 72% center; background-image: linear-gradient(#0007,#0007),url('../images/main/main_company_bg.jpg'); }
-  .main-copy { font-size: 15vw; }
-  .scroll { display: none; }
-  .controls { gap: 6px; }
-  #prev { margin-left: 2px; }
-  .pagination { width: min(20vw,110px); }
+  :root {
+    --side: 6vw;
+    --head: 64px;
+  }
+  .header img {
+    width: 88px;
+  }
+  .btn-all {
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-all span {
+    background: white;
+    width: 26px;
+    height: 2px;
+  }
+  .open .btn-all span:first-child {
+    transform: translateY(5px) rotate(45deg);
+  }
+  .open .btn-all span:last-child {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+  nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: #101114;
+    padding: 10px var(--side) 24px;
+    max-height: calc(100dvh - var(--head));
+    overflow: auto;
+  }
+  .open nav,
+  nav a {
+    display: block;
+  }
+  .topics {
+    grid-template-columns: 1fr;
+  }
+  .company-info {
+    background-position: 72% center;
+    background-image: linear-gradient(#0007, #0007), url("../images/main/main_company_bg.jpg");
+  }
+  .main-copy {
+    font-size: 15vw;
+  }
+  .scroll {
+    display: none;
+  }
+  .controls {
+    gap: 6px;
+  }
+  #prev {
+    margin-left: 2px;
+  }
+  .pagination {
+    width: min(20vw, 110px);
+  }
 }
 @media (prefers-reduced-motion: reduce), (max-height: 520px) {
-  html { scroll-snap-type: none; scroll-behavior: auto; }
-  video { transition: none; }
+  html {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+  }
+  video {
+    transition: none;
+  }
 }
